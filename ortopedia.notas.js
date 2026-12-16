@@ -147,7 +147,7 @@ const NOTAS = {
     ],
   },
   punho_mao: {
-    intro: 'A localização da dor e o território das parestesias separam as quatro entidades sem exames.',
+    intro: 'A localização da dor e o território das parestesias separam estas entidades sem exames.',
     manobras: [
       { nome:'Finkelstein', como:'Polegar fechado na palma; desvio cubital passivo do punho.', positivo:'Dor no bordo radial → De Quervain.' },
       { nome:'Phalen', como:'Flexão máxima dos punhos, dorsos em contacto, 60 segundos.', positivo:'Parestesias no território do mediano (poupam o 5.º dedo) → canal cárpico.' },
@@ -155,6 +155,7 @@ const NOTAS = {
       { nome:'Tinel', como:'Percussão sobre o mediano no punho.', positivo:'Formigueiro irradiado aos dedos.' },
       { nome:'Grind test', como:'Compressão axial + rotação do 1.º metacárpico contra o trapézio.', positivo:'Dor/crepitação na base do polegar → rizartrose.' },
       { nome:'Hueston', como:'Apoiar a mão espalmada na mesa.', positivo:'Palma não apoia (contratura em flexão) → Dupuytren com indicação.' },
+      { nome:'Dedo em mola', como:'Palpar a polia A1 (prega palmar distal, na base do dedo) durante a flexão e extensão ativas.', positivo:'Nódulo doloroso com ressalto palpável → tenossinovite estenosante; dedo bloqueado e não redutível ativamente → Serviço de Urgência.' },
     ],
   },
   anca: {
@@ -204,7 +205,7 @@ const NOTAS = {
       { nome:'Barlow / Ortolani (< 3 meses)', como:'Ancas e joelhos fletidos a 90°. Barlow: aduzir + pressão posterior. Ortolani: abduzir + elevar o trocânter.', positivo:'Ressalto de saída (Barlow) ou de entrada — "clunk" (Ortolani) → displasia.' },
       { nome:'Galeazzi (> 3 meses)', como:'Decúbito dorsal, pés apoiados, ancas/joelhos fletidos.', positivo:'Joelhos a alturas diferentes → displasia/dismetria.' },
       { nome:'Adams', como:'Flexão anterior do tronco, observada por trás.', positivo:'Giba unilateral → rotação vertebral (escoliose estrutural).' },
-      { nome:'Drehmann', como:'Flexão passiva da anca.', positivo:'Rotação externa obrigatória → epifisiólise (adolescente; descarga + MP15).' },
+      { nome:'Drehmann', como:'Flexão passiva da anca.', positivo:'Rotação externa obrigatória → epifisiólise (adolescente; descarga e Serviço de Urgência).' },
       { nome:'Teste em pontas + Jack', como:'Pé em pontas; extensão passiva do hálux.', positivo:'Arco reconstitui → pé plano FLEXÍVEL (fisiológico); não reconstitui → rígido (referenciar).' },
       { nome:'Perfil rotacional', como:'Ângulo de progressão da marcha, rotações da anca, eixo coxa-pé.', positivo:'In-toing por metatarso aduto (bebé), torção tibial (2–4 a) ou anteversão femoral (4–8 a) — quase sempre resolve.' },
     ],

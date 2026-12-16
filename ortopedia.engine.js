@@ -28,7 +28,7 @@ function durEfetiva(state) {
 }
 
 function decide(state, pat) {
-  if (!pat) return { nivel:'incompleto', motivo:'Escolha a região e a patologia.', falta:[], mcdtEmFalta:[], avisos:[] };
+  if (!pat) return { nivel:'incompleto', motivo:'Escolha a região e a patologia.', falta:[], mcdtEmFalta:[], mcdtCondicionais:[], avisos:[] };
   const sel = state['prio_' + pat.id] || [];
   const avisos = [];
   if (pat.idade && state.idade != null && state.idade !== '') {
@@ -38,8 +38,12 @@ function decide(state, pat) {
   }
   (pat.notas || []).forEach(n => avisos.push(n));
   const mcdtSel = state['mcdt_' + pat.id] || [];
-  const mcdtEmFalta = (pat.mcdt || []).filter(m => mcdtSel.indexOf(m.value) === -1).map(m => m.label);
-  const base = { falta:[], mcdtEmFalta:mcdtEmFalta, avisos:avisos };
+  // em falta = exames que o protocolo exige à partida; os condicionais ("se ausência de melhoria…", "se dúvidas…")
+  // e as entradas que não são exames ("diagnóstico clínico") não se pedem por rotina
+  const naoFeitos = (pat.mcdt || []).filter(m => mcdtSel.indexOf(m.value) === -1 && !m.semExame);
+  const mcdtEmFalta = naoFeitos.filter(m => !m.condicional).map(m => m.label);
+  const mcdtCondicionais = naoFeitos.filter(m => m.condicional).map(m => m.label);
+  const base = { falta:[], mcdtEmFalta:mcdtEmFalta, mcdtCondicionais:mcdtCondicionais, avisos:avisos };
 
   // cascata su → mp15 → p60
   for (const lvl of ['su','mp15','p60']) {
@@ -47,7 +51,7 @@ function decide(state, pat) {
     if (hit) return Object.assign(base, { nivel:lvl, motivo:hit.label });
   }
   if (pat.normalGate === 'mfr')
-    return Object.assign(base, { nivel:'mfr', motivo:'Iniciar fisioterapia urgente e referenciar a consulta de MFR.' });
+    return Object.assign(base, { nivel:'mfr', motivo: pat.motivoMfr || 'Iniciar fisioterapia urgente e referenciar a consulta de MFR.' });
   if (pat.normalGate === 'sempre')
     return Object.assign(base, { nivel: pat.nivelSempre || 'normal', motivo:'Referenciar sempre.' });
   if (pat.normalGate === 'agudo')   // só via emergente: sem critério agudo, mantém-se conservador
@@ -148,6 +152,7 @@ function buildText(state, pat, dec, ORTO) {
   L.push('MCDT: ' + (mcdt.length ? mcdt.join('; ') : 'nenhum realizado') + '.');
   // em EMERGENTE o doente segue para o SU — os MCDT do protocolo de consulta deixam de ser exigíveis
   if (dec.mcdtEmFalta.length && dec.nivel !== 'su') L.push('MCDT em falta (protocolo): ' + dec.mcdtEmFalta.join('; ') + '.');
+  if ((dec.mcdtCondicionais || []).length && dec.nivel !== 'su') L.push('MCDT condicionais (protocolo): ' + dec.mcdtCondicionais.join('; ') + '.');
   L.push('');
   const durTxt = trat.length ? durEfetiva(state) : state.tratdur;   // derivada só faz sentido com tratamento feito
   L.push('TRATAMENTO PRÉVIO: ' + (trat.length ? trat.join('; ') : 'não efetuado')

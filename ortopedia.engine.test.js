@@ -227,16 +227,52 @@ assert.equal(E.decide(st('lombar', { prio_lombar:['cauda_equina'] }), pat('lomba
 assert(!ORTO.patologias.some(p => p.id === 'fratura_osteop'), 'fratura osteoporótica deve sair do schema');
 // patologias novas da anca
 const cs = pat('coxalgia_subita'), dl = pat('dor_lateral_coxa');
-assert(cs && cs.regiao === 'anca' && cs.normalGate === 'agudo', 'coxalgia súbita em falta/gate errado');
-assert.equal(E.decide(st('coxalgia_subita', { prio_coxalgia_subita:['dor_subita'] }), cs).nivel, 'su');
-const dAg = E.decide(st('coxalgia_subita', {}), cs);
-assert.equal(dAg.nivel, 'sem_criterios', 'sem critério agudo → conservador');
-assert.equal(dAg.falta.length, 0, 'gate agudo não lista critérios NORMAL em falta');
+// (protocolo 2026: passou a "referenciar sempre" → SU mesmo sem assinalar o critério)
+assert(cs && cs.regiao === 'anca' && cs.normalGate === 'sempre' && cs.nivelSempre === 'su', 'lesão musculotendinosa: gate errado');
+assert.equal(E.decide(st('coxalgia_subita', {}), cs).nivel, 'su', 'lesão musculotendinosa: sempre SU');
 assert(dl && dl.regiao === 'anca' && dl.normalGate === 'padrao' && dl.minConservadorMeses === 3, 'dor lateral da coxa em falta/config errada');
 assert.equal(E.decide(st('dor_lateral_coxa', { tratdur:'m3_6', crit_normal:['avd','motivado'] }), dl).nivel, 'normal');
 // coxalgia do adulto jovem: achado "ressalto" saiu do doente tipo
 assert(!pat('coxalgia_jovem').doenteTipo.some(o => o.value === 'ressalto'), 'ressalto deve sair do doente tipo');
 // dismetria: nota de vigilância substitui "referenciar sempre"
 assert(pat('dismetria').notas.some(n => /Vigilância se não cumprir/.test(n)), 'dismetria: nota revista em falta');
+
+// 29. PROTOCOLO 2026 (Critérios referenciação CE Ortopedia 2026)
+assert.equal(ORTO.patologias.length, 40, '40 patologias, como no documento');
+// epifisiólise passou a EMERGENTE
+assert.equal(E.decide(st('epifisiolise', { idade:12 }), pat('epifisiolise')).nivel, 'su', 'epifisiólise: SU');
+// dedo em mola: patologia nova em punho e mão
+const dm2 = pat('dedo_mola');
+assert(dm2 && dm2.regiao === 'punho_mao' && dm2.minConservadorMeses === 3, 'dedo em mola em falta');
+assert.equal(E.decide(st('dedo_mola', { prio_dedo_mola:['bloqueado'] }), dm2).nivel, 'su', 'dedo bloqueado → SU');
+assert.equal(E.decide(st('dedo_mola', { tratdur:'m3_6', crit_normal:['avd','motivado'] }), dm2).nivel, 'normal');
+// coluna: sem "súbito"; P60 sem "no último mês"
+['cervical','lombar'].forEach(id => {
+  assert(!pat(id).prioridade.some(c => /súbito|último mês/.test(c.label)), id + ': texto antigo nos critérios');
+});
+// trabalhador manual pesado só na coifa e na De Quervain
+assert(/trabalhador manual pesado/.test(pat('coifa').prioridade.find(c => c.value === 'jovem_desp').label));
+assert(/trabalhador manual pesado/.test(pat('dequervain').prioridade.find(c => c.value === 'jovem_desp').label));
+assert(!/trabalhador manual/.test(pat('gonalgia').prioridade.find(c => c.value === 'jovem_desp').label));
+// MFR: orientação específica da tendinite calcificante
+assert(/apenas os utentes que tenham essa indicação por MFR/.test(E.decide(st('tend_calc', {}), pat('tend_calc')).motivo));
+// MCDT condicionais: não entram em "em falta", aparecem à parte
+const dC = E.decide(st('cervical', {}), pat('cervical'));
+assert(dC.mcdtEmFalta.length === 1 && /Raio-X coluna cervical/.test(dC.mcdtEmFalta[0]), 'cervical: só o Rx em falta');
+assert(dC.mcdtCondicionais.length === 1 && /TAC cervical se ausência de melhoria/.test(dC.mcdtCondicionais[0]), 'cervical: TAC condicional');
+const tC = E.buildText(st('cervical', {}), pat('cervical'), dC, ORTO).texto;
+assert(/MCDT em falta \(protocolo\): Raio-X/.test(tC) && !/MCDT em falta[^\n]*TAC/.test(tC), 'TAC não pode estar em falta');
+assert(/MCDT condicionais \(protocolo\): TAC cervical/.test(tC), 'linha de condicionais em falta');
+// "diagnóstico clínico" não é exame em falta
+assert.equal(E.decide(st('dupuytren', {}), pat('dupuytren')).mcdtEmFalta.length, 0, 'dupuytren: nada em falta');
+// SU: nem em falta nem condicionais
+const tSU = E.buildText(st('cervical', { prio_cervical:['defice_neuro'] }), pat('cervical'), E.decide(st('cervical', { prio_cervical:['defice_neuro'] }), pat('cervical')), ORTO).texto;
+assert(!/MCDT (em falta|condicionais)/.test(tSU), 'SU sem linhas de MCDT a pedir');
+// talonete de gel (fasceíte) e crioterapia acrescentada
+assert(pat('fasceite').tratamento.some(t => t.label === 'Talonete calcâneo de gel'));
+['epicondilite','gonalgia','fasceite','aquiles'].forEach(id =>
+  assert(pat(id).tratamento.some(t => t.value === 'crioterapia'), id + ': crioterapia em falta'));
+// exercícios da fasceíte mantidos (conteúdo adicional, decisão de 2026-12-16), sem dizer que são do protocolo
+assert(!/Anexo 1/.test(ORTO.anexo1.titulo), 'título dos exercícios não deve citar o Anexo 1');
 
 console.log('OK — todos os testes passaram');
