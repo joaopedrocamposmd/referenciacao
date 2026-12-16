@@ -7,7 +7,9 @@
 
 const DUR_RANK = { none:0, lt3:1, m3_6:2, ge6:3 };
 const NIVEL = {
-  su:            { label:'EMERGENTE — enviar ao Serviço de Urgência', alert:'urgent' },
+  su:            { label:'EMERGENTE (SU)', alert:'urgent',
+                   // circuito da ULSM (a partir de 2026-12-21): contacto telefónico prévio; se falhar, SU na mesma
+                   instrucao:'Contacto telefónico prévio com o ortopedista de urgência (escala do Serviço de Urgência). Se não for possível o contacto, enviar ao SU.' },
   mp15:          { label:'MUITO PRIORITÁRIO (15 dias)', alert:'urgent' },
   p60:           { label:'PRIORITÁRIO (60 dias)', alert:'warn' },
   normal:        { label:'NORMAL', alert:'ok' },
@@ -122,6 +124,10 @@ function buildText(state, pat, dec, ORTO) {
   if (!registo && dec.nivel !== 'mfr') {
     L.push('');
     L.push('PRIORIDADE PROPOSTA: ' + NIVEL[dec.nivel].label + (dec.motivo ? ' — ' + dec.motivo : ''));
+    if (dec.nivel === 'su') {
+      L.push('CIRCUITO: ' + NIVEL.su.instrucao);
+      if (state.discutido) L.push('Discutido com: ' + state.discutido + '.');
+    }
   }
   if (dec.nivel === 'mfr') { L.push(''); L.push('ORIENTAÇÃO: ' + dec.motivo); }
   L.push('');
@@ -174,7 +180,7 @@ function buildText(state, pat, dec, ORTO) {
 
 /* ---------- folheto para o doente ---------- */
 const FOLHETO_INTRO = {
-  su:            'Deve dirigir-se hoje ao Serviço de Urgência, como indicado pelo seu médico.',
+  su:            'O seu médico vai contactar o ortopedista de urgência do hospital. Siga a orientação que lhe for dada: em regra, deve dirigir-se hoje ao Serviço de Urgência.',
   mp15:          'Foi pedida consulta de Ortopedia com carácter muito prioritário. Enquanto aguarda:',
   p60:           'Foi pedida consulta de Ortopedia com prioridade. Enquanto aguarda:',
   normal:        'Foi pedida consulta de Ortopedia. Enquanto aguarda:',

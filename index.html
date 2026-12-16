@@ -117,6 +117,24 @@
   .orto-porque-link{font-size:12.5px;color:var(--teal);text-decoration:none;font-weight:600;
     border-bottom:1px solid var(--teal-bdr)}
   .orto-porque-link:hover{border-bottom-color:var(--teal)}
+  /* EMERGENTE: circuito de contacto prévio */
+  .orto-discutido{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--t3)}
+  .orto-discutido b{color:var(--t2)}
+  .orto-discutido input{width:100%;box-sizing:border-box}
+  /* vistas: referenciação | seguimento */
+  .orto-vistas{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
+  .orto-vista{border:1px solid var(--bdr2);background:var(--s2);color:var(--t2);border-radius:10px;
+    padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font-sans)}
+  .orto-vista.on{background:var(--teal);color:#fff;border-color:transparent}
+  .orto-seg{background:var(--s1);border:1px solid var(--bdr);border-radius:14px;padding:16px 20px;max-width:900px}
+  .orto-seg h2{font-size:16px;color:var(--t1);margin:0 0 6px}
+  .orto-seg h3{font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:var(--t3);margin:20px 0 8px;font-weight:700}
+  .orto-seg p,.orto-seg li{font-size:13px;color:var(--t2);line-height:1.6}
+  .orto-seg p{margin:0 0 8px}
+  .orto-seg ul{margin:0 0 6px;padding-left:20px}
+  .orto-seg li b{color:var(--t1)}
+  .orto-seg .fonte{font-size:11px;color:var(--t3);margin-top:16px}
+  .orto-seg a{color:var(--teal)}
   /* rodapé */
   .orto-footer{margin-top:auto;padding-top:28px;display:flex;flex-direction:column;gap:12px}
   .orto-footer .disclaimer{font-size:11.5px;color:var(--t3);line-height:1.5;margin:0}
@@ -147,6 +165,62 @@
   </div>
   <h1>Referenciação Ortopedia — ULSM</h1>
   <p class="subtitle">Ferramenta administrativa de apoio à implementação prática do <b>Protocolo de Acesso à Consulta de Ortopedia</b>, desenvolvido pelo Serviço de Ortopedia da ULSM em colaboração com os Cuidados de Saúde Primários. Organiza a informação da consulta e prepara o texto de referenciação segundo o protocolo — <b>não é um sistema de apoio à decisão clínica</b>: a avaliação e a decisão são sempre do médico. <a class="orto-porque-link" href="#porque" data-abrir-porque>Porquê este protocolo?</a></p>
+  <nav class="orto-vistas" aria-label="Vistas">
+    <button class="orto-vista on" data-vista="ref">Referenciação à consulta</button>
+    <button class="orto-vista" data-vista="seg">Seguimento após artroplastia</button>
+  </nav>
+  <section id="orto-seguimento" class="orto-seg" hidden>
+    <h2>Seguimento nos CSP após artroplastia (anca, joelho e ombro)</h2>
+    <p>Informação do Protocolo de Acesso à Consulta de Ortopedia sobre o retorno aos Cuidados de Saúde Primários após a alta e o seguimento dos doentes com prótese.</p>
+
+    <h3>O que consta da nota de alta</h3>
+    <p>No momento da alta da consulta externa, o ortopedista assistente regista no SClínico Hospitalar a informação de alta:</p>
+    <ul>
+      <li>diagnóstico, procedimento realizado e respetiva data;</li>
+      <li>intercorrências relevantes;</li>
+      <li>no caso de artroplastia: articulação e lateralidade, implante (tipo, marca e modelo) e via de abordagem;</li>
+      <li>estado funcional à data da alta e restrições de carga ou de amplitude articular, se aplicáveis;</li>
+      <li>radiografia de referência (na artroplastia, a do final do primeiro ano);</li>
+      <li>plano de vigilância nos CSP, com os exames a realizar e respetiva periodicidade, se for o caso;</li>
+      <li>contacto para esclarecimento de dúvidas.</li>
+    </ul>
+    <p><b>Doentes não submetidos a artroplastia:</b> o seguimento após a alta é o definido na nota de alta de cada caso.</p>
+
+    <h3>Calendário</h3>
+    <ul>
+      <li><b>Até um ano após a cirurgia:</b> seguimento pelo ortopedista. A radiografia do final do primeiro ano serve de referência para comparação futura.</li>
+      <li><b>A partir daí:</b> médico de família, com <b>avaliação clínica anual</b>, sem limite de tempo.</li>
+    </ul>
+
+    <h3>Na avaliação anual</h3>
+    <ul>
+      <li><b>Perguntar:</b> dor nova ou progressiva (incluindo noturna), rigidez, sensação de instabilidade, tumefação, ruídos articulares, alteração da função e da marcha.</li>
+      <li><b>Examinar:</b> inspeção (cicatriz, sinais inflamatórios), mobilidade (comparar com a registada na alta), estabilidade e marcha.</li>
+    </ul>
+
+    <h3>Exames — não pedir por rotina no doente assintomático</h3>
+    <ul>
+      <li><b>Radiografia</b> (face e perfil da articulação), apenas se houver dor nova ou progressiva, suspeita de descolamento, instabilidade ou trauma. Comparar com a radiografia de referência. Justificam reencaminhamento: linhas de radiolucência progressivas, subsidência de componentes, osteólise.</li>
+      <li><b>PCR, VS e hemograma</b>, apenas se houver suspeita de infeção. Não iniciar antibioterapia antes da avaliação pela Ortopedia.</li>
+    </ul>
+
+    <h3>Quando reencaminhar</h3>
+    <p>Segundo os critérios da «Dor em doente com prótese» (disponível no separador <a href="#" data-vista="ref">Referenciação à consulta</a>):</p>
+    <ul>
+      <li><b>EMERGENTE (SU):</b> suspeita de luxação, fratura ou infeção da prótese — com contacto telefónico prévio com o ortopedista de urgência; se não for possível o contacto, enviar ao SU.</li>
+      <li><b>MUITO PRIORITÁRIO (15 dias):</b> luxação recorrente.</li>
+      <li><b>PRIORITÁRIO (60 dias):</b> queixas de evolução progressiva (perda de mobilidade ou da capacidade de marcha) ou alterações radiográficas progressivas.</li>
+      <li><b>NORMAL:</b> mantém clínica após tratamento conservador, com queixas limitativas para as AVD.</li>
+    </ul>
+
+    <h3>Procedimentos dentários</h3>
+    <p>A profilaxia antibiótica <b>não está indicada por rotina</b> antes de procedimentos dentários em doentes com prótese. Nos doentes de risco mais elevado (imunossupressão, revisões, megapróteses, infeção periprotésica prévia) não há evidência que oriente a decisão, que deve ser individualizada. Sempre que possível, adiar procedimentos dentários eletivos durante os primeiros 3 meses após a artroplastia.</p>
+
+    <h3>Situações particulares</h3>
+    <p>Devem ser tidas em conta as indicações adicionais específicas do caso descritas na nota de alta.</p>
+
+    <p class="fonte">Procedimentos dentários: American Academy of Orthopaedic Surgeons, <i>The Prevention of Total Hip and Knee Arthroplasty Periprosthetic Joint Infection in Patients Undergoing Dental Procedures</i>, guideline de 2024 — <a href="https://www.orthoguidelines.org/topic?id=1050" target="_blank" rel="noopener">orthoguidelines.org</a>.</p>
+  </section>
   <div id="orto-nav">
     <div class="cols">
       <div id="orto-collect"><noscript>Esta aplicação precisa de JavaScript.</noscript></div>
@@ -224,8 +298,9 @@
   </details>
 
   <footer class="orto-footer">
-    <div class="u-alert warn"><div><b>Sinais de alarme — considerar vias rápidas (SU/contacto direto), independentemente do protocolo:</b><br>
+    <div class="u-alert warn"><div><b>Sinais de alarme — considerar via urgente (contacto prévio com o ortopedista de urgência ou SU), independentemente do protocolo:</b><br>
       febre ou sinais sistémicos · perda ponderal inexplicada · dor noturna não mecânica ou em repouso · história de neoplasia · défice neurológico de novo ou progressivo · alterações de esfíncteres ou anestesia em sela · trauma major · imunossupressão com dor óssea.</div></div>
+    <p class="disclaimer"><b>Dúvidas na referenciação:</b> contacto telefónico com o ortopedista de urgência identificado na escala do Serviço de Urgência.</p>
     <p class="disclaimer">Esta aplicação é apenas uma ferramenta administrativa para facilitação da implementação do protocolo de acesso à consulta do Serviço de Ortopedia da ULSM — não é um dispositivo médico nem um sistema de apoio à decisão clínica. Todo o conteúdo clínico é da responsabilidade desse Serviço, alheio à UBNIC. A referenciação é efetuada na aplicação <b>RSE-SIGA</b>: esta ferramenta apenas prepara o texto a colar nos respetivos campos.</p>
     <p class="disclaimer">Privacidade: a aplicação corre integralmente no navegador, sem servidor próprio (sem backend). Nenhuma informação introduzida é enviada, guardada ou transmitida — os dados existem apenas nesta janela e desaparecem ao fechar ou ao recomeçar.</p>
   </footer>
@@ -344,6 +419,7 @@ window.addEventListener('DOMContentLoaded', function () {
 
   function render(e) {
     var s = stack.getState();
+    s.discutido = (discutido || '').trim();   // campo do painel (fora do stack), só usado em EMERGENTE
     var mudou = e && e.detail ? e.detail.changed : null;
     // auto-seleções: idade confirmada <16 → região infantil; clique na região → patologia única
     if (mudou === 'idade' && autoSelectInfantil(s)) return; // o clique dispara novo u:stack → re-render
@@ -359,7 +435,12 @@ window.addEventListener('DOMContentLoaded', function () {
     var h = '';
     // conteúdo num único filho: .u-alert é flex, e <b>+texto soltos viravam 2 colunas
     h += '<div class="u-alert ' + n.alert + '"><div><b>' + esc(n.label) + '</b>' +
-         (dec.motivo ? '<br>' + esc(dec.motivo) : '') + '</div></div>';
+         (dec.motivo ? '<br>' + esc(dec.motivo) : '') +
+         (n.instrucao ? '<br><br><b>' + esc(n.instrucao) + '</b>' : '') + '</div></div>';
+    if (dec.nivel === 'su')
+      h += '<label class="orto-discutido"><span><b>Discutido com</b> (opcional — entra no texto)</span>' +
+           '<input class="u-input" type="text" id="orto-discutido" value="' + esc(discutido || '') + '"' +
+           ' placeholder="ex.: ortopedista de urgência, 21/12, aceita no SU"></label>';
     if (dec.falta && dec.falta.length)
       h += '<div class="u-alert info"><div><b>Em falta para referenciação NORMAL:</b><br>· ' + dec.falta.map(esc).join('<br>· ') + '</div></div>';
     (dec.avisos || []).forEach(function (a) { h += '<div class="u-alert info">' + esc(a) + '</div>'; });
@@ -393,6 +474,39 @@ window.addEventListener('DOMContentLoaded', function () {
     panel.innerHTML = h;
   }
   var aba = 'ref';
+  var discutido = '';
+
+  // "Discutido com": atualiza só o texto e o contador (sem re-render, para não perder o foco)
+  panel.addEventListener('input', function (e) {
+    if (e.target.id !== 'orto-discutido') return;
+    discutido = e.target.value;
+    var s = stack.getState(); s.discutido = discutido.trim();
+    var pat = ORTO.pat(s);
+    var out = OrtoEngine.buildText(s, pat, OrtoEngine.decide(s, pat), ORTO);
+    var pre = document.getElementById('orto-texto'); if (pre) pre.textContent = out.texto;
+    var ch = panel.querySelector('.orto-chars');
+    if (ch) { var nch = out.texto.length; ch.textContent = nch + ' / 1800';
+      ch.className = 'orto-chars ' + (nch > 1800 ? 'excede' : (nch > 1600 ? 'perto' : '')); }
+  });
+
+  // vistas: referenciação | seguimento (deep-link #seguimento)
+  var secSeg = document.getElementById('orto-seguimento');
+  var blocosRef = [document.getElementById('orto-nav'), document.getElementById('porque')];
+  function mostrarVista(v) {
+    var seg = v === 'seg';
+    if (secSeg) secSeg.hidden = !seg;
+    blocosRef.forEach(function (b) { if (b) b.hidden = seg; });
+    document.querySelectorAll('.orto-vista').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-vista') === v); });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-vista]'); if (!b) return;
+    e.preventDefault();
+    var v = b.getAttribute('data-vista');
+    mostrarVista(v);
+    history.replaceState(null, '', v === 'seg' ? '#seguimento' : location.pathname + location.search);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  if (location.hash === '#seguimento') mostrarVista('seg');
 
   // tabs referenciação/folheto + imprimir + Recomeçar (confirmação em 2 passos)
   panel.addEventListener('click', function (e) {
@@ -411,7 +525,7 @@ window.addEventListener('DOMContentLoaded', function () {
     }
     var rs = e.target.closest('[data-orto-reset]');
     if (!rs) return;
-    if (rs.dataset.armed === '1') { stack.reset(); return; }
+    if (rs.dataset.armed === '1') { discutido = ''; stack.reset(); return; }
     rs.dataset.armed = '1';
     rs.classList.remove('u-btn-secondary'); rs.classList.add('u-btn-danger');
     rs.textContent = 'Apagar tudo?';

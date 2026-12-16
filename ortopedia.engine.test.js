@@ -275,4 +275,21 @@ assert(pat('fasceite').tratamento.some(t => t.label === 'Talonete calcâneo de g
 // exercícios da fasceíte mantidos (conteúdo adicional, decisão de 2026-12-16), sem dizer que são do protocolo
 assert(!/Anexo 1/.test(ORTO.anexo1.titulo), 'título dos exercícios não deve citar o Anexo 1');
 
+// 30. CIRCUITO DE URGÊNCIA (a partir de 2026-12-21) e seguimento pós-artroplastia
+const sSU = st('cervical', { prio_cervical:['defice_neuro'] });
+const dSU = E.decide(sSU, pat('cervical'));
+assert.equal(E.NIVEL[dSU.nivel].label, 'EMERGENTE (SU)');
+const tSU2 = E.buildText(sSU, pat('cervical'), dSU, ORTO).texto;
+assert(/CIRCUITO: Contacto telefónico prévio com o ortopedista de urgência/.test(tSU2), 'SU: falta a instrução do circuito');
+assert(/Se não for possível o contacto, enviar ao SU/.test(tSU2), 'SU: falta a regra se o contacto falhar');
+assert(!/Discutido com/.test(tSU2), 'sem discutido preenchido não há linha');
+const sSU3 = Object.assign({}, sSU, { discutido:'ortopedista de urgência, 21/12, aceita no SU' });
+assert(/Discutido com: ortopedista de urgência, 21\/12, aceita no SU\./.test(E.buildText(sSU3, pat('cervical'), dSU, ORTO).texto));
+const sNorm = st('coifa', { tratdur:'ge6', crit_normal:['avd','motivado'], discutido:'x' });
+assert(!/CIRCUITO|Discutido/.test(E.buildText(sNorm, pat('coifa'), E.decide(sNorm, pat('coifa')), ORTO).texto), 'circuito só no SU');
+assert(/vai contactar o ortopedista de urgência/.test(E.buildFolheto(sSU, pat('cervical'), dSU, ORTO).texto), 'folheto SU');
+// prótese: alterações radiográficas progressivas → PRIORITÁRIO
+assert.equal(E.decide(st('dor_protese', { prio_dor_protese:['rx_progressiva'] }), pat('dor_protese')).nivel, 'p60');
+assert(pat('dor_protese').notas.some(n => /separador «Seguimento após artroplastia»/.test(n)), 'nota da prótese remete para o separador');
+
 console.log('OK — todos os testes passaram');

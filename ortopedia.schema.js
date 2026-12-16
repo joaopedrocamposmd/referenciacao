@@ -495,13 +495,14 @@ const ORTO = {
     prioridade:[
       {value:'susp_lux',label:'Suspeita de luxação/fratura/infeção de prótese',nivel:'su',desc:'Dor aguda com impotência funcional, membro encurtado/mal posicionado, ou febre e sinais inflamatórios.'},
       {value:'lux_recorrente',label:'Luxação recorrente',nivel:'mp15',desc:'Dois ou mais episódios de luxação da mesma prótese.'},
-      {value:'evol_prog',label:'Queixas de evolução progressiva (perda de mobilidade/capacidade da marcha)',nivel:'p60'} ],
+      {value:'evol_prog',label:'Queixas de evolução progressiva (perda de mobilidade/capacidade da marcha)',nivel:'p60'},
+      {value:'rx_progressiva',label:'Alterações radiográficas progressivas (linhas de radiolucência, subsidência de componentes, osteólise)',nivel:'p60'} ],
     normalGate:'padrao', requerMotivacao:false, minConservadorMeses:3,
     mcdt:[ {value:'rx_protese',label:'Raio-X face e perfil (linhas de radiolucência progressivas, subsidência de componentes, osteólise)'} ],
     tratamento:[ {value:'analg',label:'Controlo da dor (AINEs, paracetamol, tramadol)'},{value:'repouso',label:'Repouso'},
                  {value:'fisio_baixo',label:'Fisioterapia; exercícios de baixo impacto/hidroterapia'} ],
     idade:null,
-    notas:['Seguimento: pelo Ortopedista até 1 ano pós-operatório; depois, seguimento radiológico e clínico anual pelo médico assistente nos CSP até aos 5 anos; posteriormente a cada 3 anos.'] },
+    notas:['Seguimento nos CSP: ver o separador «Seguimento após artroplastia».'] },
 
   /* ============ NEOFORMAÇÃO (transversal: última opção em todas as regiões) ============ */
   { id:'neoformacao', transversal:true, nome:'Neoformação', lado:true,
